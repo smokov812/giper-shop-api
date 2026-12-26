@@ -1,9 +1,9 @@
 name: Update G1PER SHOP assortment
 
 on:
-  workflow_dispatch:
   schedule:
     - cron: "15 * * * *"
+      timezone: "Europe/Moscow"
 
 concurrency:
   group: giper-assortment
