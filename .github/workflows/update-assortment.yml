@@ -1,0 +1,37 @@
+name: Update G1PER SHOP assortment
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "15 * * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  update-assortment:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          playwright install --with-deps chromium
+
+      - name: Scrape catalog and build assortment
+        run: python scripts/update_assortment.py
+
+      - name: Commit updated assortment
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore: update assortment"
+          file_pattern: assortment.txt
