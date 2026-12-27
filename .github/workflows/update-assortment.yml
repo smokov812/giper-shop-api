@@ -2,7 +2,7 @@ name: Update G1PER SHOP assortment
 
 on:
   schedule:
-    - cron: "15 * * * *"
+    - cron: "40 * * * *"
       timezone: "Europe/Moscow"
 
 concurrency:
